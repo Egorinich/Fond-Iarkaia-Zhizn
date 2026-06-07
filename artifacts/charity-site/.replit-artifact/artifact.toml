@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Яркая Жизнь"
+version = "1.0.0"
+id = "artifacts/charity-site"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21123
+
+[services.development]
+run = "pnpm --filter @workspace/charity-site run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/charity-site", "run", "build" ]
+publicDir = "artifacts/charity-site/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21123"
+BASE_PATH = "/"
