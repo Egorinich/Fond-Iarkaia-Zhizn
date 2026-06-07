@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Heart, CheckCircle } from "lucide-react";
+import { Heart, CheckCircle, CircleCheck } from "lucide-react";
+
+const CONFIG = {
+  telegramBotToken: "",
+  telegramChatId: "",
+};
 
 const amounts = [500, 1000, 2500, 5000];
 
@@ -11,12 +16,40 @@ const directions = [
   { id: "any", label: "Куда нужнее" },
 ];
 
+async function sendToTelegram(name: string, email: string, amount: number, direction: string, comment: string) {
+  if (!CONFIG.telegramBotToken || !CONFIG.telegramChatId) return;
+  const dirLabel = directions.find((d) => d.id === direction)?.label ?? direction;
+  const text =
+    `Новое пожертвование!\n\n` +
+    `Имя: ${name}\nEmail: ${email}\nСумма: ${amount} ₽\nНаправление: ${dirLabel}` +
+    (comment ? `\nКомментарий: ${comment}` : "");
+  await fetch(`https://api.telegram.org/bot${CONFIG.telegramBotToken}/sendMessage`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: CONFIG.telegramChatId, text }),
+  });
+}
+
 export function Donate() {
   const [selected, setSelected] = useState(1000);
   const [custom, setCustom] = useState("");
   const [direction, setDirection] = useState("any");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [comment, setComment] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const finalAmount = custom ? parseInt(custom) || 0 : selected;
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (finalAmount <= 0 || !name.trim() || !email.trim()) return;
+    setLoading(true);
+    await sendToTelegram(name, email, finalAmount, direction, comment);
+    setLoading(false);
+    setSubmitted(true);
+  };
 
   return (
     <section id="donate" className="py-24 md:py-32 bg-foreground relative overflow-hidden">
@@ -50,61 +83,115 @@ export function Donate() {
             transition={{ duration: 0.7, delay: 0.1 }}
             className="bg-white/8 backdrop-blur-sm border border-white/10 rounded-3xl p-8 md:p-10"
           >
-            <p className="text-white/70 text-sm font-medium mb-3 uppercase tracking-wider">Выберите сумму</p>
-            <div className="grid grid-cols-4 gap-3 mb-4">
-              {amounts.map((a) => (
+            {submitted ? (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="text-center py-8"
+              >
+                <CircleCheck size={56} className="text-primary mx-auto mb-5" />
+                <h3 className="text-2xl font-serif font-bold text-white mb-3">
+                  Спасибо, {name}!
+                </h3>
+                <p className="text-white/60 text-lg mb-8">
+                  Ваша заявка принята. Мы свяжемся с вами по email для завершения пожертвования.
+                </p>
                 <button
-                  key={a}
-                  onClick={() => { setSelected(a); setCustom(""); }}
-                  className={`py-3 rounded-xl font-semibold text-sm transition-all duration-200 border ${
-                    selected === a && !custom
-                      ? "bg-primary border-primary text-white shadow-lg scale-105"
-                      : "border-white/20 text-white/70 hover:border-primary/50 hover:text-white"
-                  }`}
+                  onClick={() => { setSubmitted(false); setName(""); setEmail(""); setComment(""); setCustom(""); setSelected(1000); }}
+                  className="text-primary/80 hover:text-primary text-sm underline transition-colors"
                 >
-                  {a.toLocaleString("ru")} ₽
+                  Сделать ещё одно пожертвование
                 </button>
-              ))}
-            </div>
-            <input
-              type="number"
-              placeholder="Своя сумма, ₽"
-              value={custom}
-              onChange={(e) => { setCustom(e.target.value); setSelected(0); }}
-              className="w-full bg-white/8 border border-white/20 rounded-xl px-4 py-3 text-white placeholder:text-white/40 outline-none focus:border-primary/60 transition mb-6"
-            />
+              </motion.div>
+            ) : (
+              <form onSubmit={handleSubmit}>
+                <p className="text-white/70 text-sm font-medium mb-3 uppercase tracking-wider">Выберите сумму</p>
+                <div className="grid grid-cols-4 gap-3 mb-4">
+                  {amounts.map((a) => (
+                    <button
+                      type="button"
+                      key={a}
+                      onClick={() => { setSelected(a); setCustom(""); }}
+                      className={`py-3 rounded-xl font-semibold text-sm transition-all duration-200 border ${
+                        selected === a && !custom
+                          ? "bg-primary border-primary text-white shadow-lg scale-105"
+                          : "border-white/20 text-white/70 hover:border-primary/50 hover:text-white"
+                      }`}
+                    >
+                      {a.toLocaleString("ru")} ₽
+                    </button>
+                  ))}
+                </div>
+                <input
+                  type="number"
+                  placeholder="Своя сумма, ₽"
+                  value={custom}
+                  onChange={(e) => { setCustom(e.target.value); setSelected(0); }}
+                  className="w-full bg-white/8 border border-white/20 rounded-xl px-4 py-3 text-white placeholder:text-white/40 outline-none focus:border-primary/60 transition mb-6"
+                />
 
-            <p className="text-white/70 text-sm font-medium mb-3 uppercase tracking-wider">Направление</p>
-            <div className="grid grid-cols-3 gap-3 mb-8">
-              {directions.map((d) => (
-                <button
-                  key={d.id}
-                  onClick={() => setDirection(d.id)}
-                  className={`py-3 px-2 rounded-xl text-sm font-medium transition-all duration-200 border flex items-center justify-center gap-2 ${
-                    direction === d.id
-                      ? "bg-primary/20 border-primary text-primary"
-                      : "border-white/20 text-white/60 hover:border-white/40 hover:text-white"
-                  }`}
+                <p className="text-white/70 text-sm font-medium mb-3 uppercase tracking-wider">Направление</p>
+                <div className="grid grid-cols-3 gap-3 mb-6">
+                  {directions.map((d) => (
+                    <button
+                      type="button"
+                      key={d.id}
+                      onClick={() => setDirection(d.id)}
+                      className={`py-3 px-2 rounded-xl text-sm font-medium transition-all duration-200 border flex items-center justify-center gap-2 ${
+                        direction === d.id
+                          ? "bg-primary/20 border-primary text-primary"
+                          : "border-white/20 text-white/60 hover:border-white/40 hover:text-white"
+                      }`}
+                    >
+                      {direction === d.id && <CheckCircle size={14} />}
+                      {d.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="border-t border-white/10 pt-6 mb-6 space-y-3">
+                  <p className="text-white/70 text-sm font-medium uppercase tracking-wider mb-4">Ваши данные</p>
+                  <input
+                    type="text"
+                    placeholder="Ваше имя"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
+                    className="w-full bg-white/8 border border-white/20 rounded-xl px-4 py-3 text-white placeholder:text-white/40 outline-none focus:border-primary/60 transition"
+                  />
+                  <input
+                    type="email"
+                    placeholder="Email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                    className="w-full bg-white/8 border border-white/20 rounded-xl px-4 py-3 text-white placeholder:text-white/40 outline-none focus:border-primary/60 transition"
+                  />
+                  <textarea
+                    placeholder="Комментарий (необязательно)"
+                    value={comment}
+                    onChange={(e) => setComment(e.target.value)}
+                    rows={3}
+                    className="w-full bg-white/8 border border-white/20 rounded-xl px-4 py-3 text-white placeholder:text-white/40 outline-none focus:border-primary/60 transition resize-none"
+                  />
+                </div>
+
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="w-full rounded-xl text-base shadow-xl py-6 font-semibold"
+                  disabled={finalAmount <= 0 || loading}
                 >
-                  {direction === d.id && <CheckCircle size={14} />}
-                  {d.label}
-                </button>
-              ))}
-            </div>
+                  {loading ? "Отправляем..." : `Пожертвовать${finalAmount > 0 ? ` ${finalAmount.toLocaleString("ru")} ₽` : ""}`}
+                </Button>
 
-            <Button
-              size="lg"
-              className="w-full rounded-xl text-base shadow-xl py-6 font-semibold"
-              disabled={finalAmount <= 0}
-            >
-              Пожертвовать {finalAmount > 0 ? `${finalAmount.toLocaleString("ru")} ₽` : ""}
-            </Button>
-
-            <div className="mt-6 flex flex-wrap justify-center gap-6 text-white/40 text-xs">
-              <span>Безопасный платеж</span>
-              <span>Отчетность публикуется</span>
-              <span>Все пожертвования целевые</span>
-            </div>
+                <div className="mt-6 flex flex-wrap justify-center gap-6 text-white/40 text-xs">
+                  <span>Безопасный платеж</span>
+                  <span>Отчетность публикуется</span>
+                  <span>Все пожертвования целевые</span>
+                </div>
+              </form>
+            )}
           </motion.div>
         </div>
       </div>
