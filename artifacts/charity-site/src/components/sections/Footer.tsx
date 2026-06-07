@@ -62,14 +62,20 @@ export function Footer() {
             <h4 className="text-white font-semibold mb-5">Документы</h4>
             <ul className="space-y-3 text-white/55 text-sm">
               {[
-                "Устав фонда",
-                "Финансовые отчеты",
-                "Политика конфиденциальности",
-                "Реквизиты",
-                "Свидетельство о регистрации",
+                { label: "Устав фонда", href: "https://brightlifefund.ru/wp-content/uploads/2021/12/ustav_yarkaya_zhizn.pdf" },
+                { label: "Финансовые отчеты", href: null },
+                { label: "Политика конфиденциальности", href: null },
+                { label: "Реквизиты", href: null },
+                { label: "Свидетельство о регистрации", href: null },
               ].map((item) => (
-                <li key={item}>
-                  <button className="hover:text-primary transition-colors text-left">{item}</button>
+                <li key={item.label}>
+                  {item.href ? (
+                    <a href={item.href} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors text-left">
+                      {item.label}
+                    </a>
+                  ) : (
+                    <button className="hover:text-primary transition-colors text-left">{item.label}</button>
+                  )}
                 </li>
               ))}
             </ul>
