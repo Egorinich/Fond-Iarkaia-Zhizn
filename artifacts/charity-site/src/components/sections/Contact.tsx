@@ -12,9 +12,9 @@ const contacts = [
   {
     icon: Mail,
     title: "Email",
-    value: "info@yarkaya-zhizn.ru",
+    value: "brightlifefund@gmail.com",
     sub: "Ответим в течение суток",
-    href: "mailto:info@yarkaya-zhizn.ru",
+    href: "mailto:brightlifefund@gmail.com",
   },
   {
     icon: Send,
