@@ -5,9 +5,9 @@ const contacts = [
   {
     icon: Phone,
     title: "Телефон",
-    value: "+7 (495) 123-45-67",
+    value: "+7 (812) 944-04-95",
     sub: "Пн–Пт, 9:00–18:00",
-    href: "tel:+74951234567",
+    href: "tel:+78129440495",
   },
   {
     icon: Mail,
