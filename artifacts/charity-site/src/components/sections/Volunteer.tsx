@@ -80,9 +80,11 @@ export function Volunteer() {
           transition={{ duration: 0.6 }}
           className="text-center"
         >
-          <Button size="lg" className="rounded-full px-10 shadow-lg text-base">
-            Хочу стать волонтером
-          </Button>
+          <a href="https://forms.yandex.ru/u/6915e86884227c0647ef0843/" target="_blank" rel="noopener noreferrer">
+            <Button size="lg" className="rounded-full px-10 shadow-lg text-base">
+              Хочу стать волонтером
+            </Button>
+          </a>
           <p className="mt-4 text-sm text-foreground/50">
             Мы свяжемся с вами в течение 2 рабочих дней
           </p>
