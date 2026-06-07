@@ -3,11 +3,6 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Heart, CheckCircle, CircleCheck } from "lucide-react";
 
-const CONFIG = {
-  telegramBotToken: "",
-  telegramChatId: "",
-};
-
 const amounts = [500, 1000, 2500, 5000];
 
 const directions = [
@@ -16,18 +11,16 @@ const directions = [
   { id: "any", label: "Куда нужнее" },
 ];
 
-async function sendToTelegram(name: string, email: string, amount: number, direction: string, comment: string) {
-  if (!CONFIG.telegramBotToken || !CONFIG.telegramChatId) return;
-  const dirLabel = directions.find((d) => d.id === direction)?.label ?? direction;
-  const text =
-    `Новое пожертвование!\n\n` +
-    `Имя: ${name}\nEmail: ${email}\nСумма: ${amount} ₽\nНаправление: ${dirLabel}` +
-    (comment ? `\nКомментарий: ${comment}` : "");
-  await fetch(`https://api.telegram.org/bot${CONFIG.telegramBotToken}/sendMessage`, {
+async function submitDonation(name: string, email: string, amount: number, direction: string, comment: string) {
+  const res = await fetch(`${import.meta.env.BASE_URL}api/donate`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ chat_id: CONFIG.telegramChatId, text }),
+    body: JSON.stringify({ name, email, amount, direction, comment }),
   });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error((data as { error?: string }).error ?? "Ошибка сервера");
+  }
 }
 
 export function Donate() {
@@ -46,9 +39,14 @@ export function Donate() {
     e.preventDefault();
     if (finalAmount <= 0 || !name.trim() || !email.trim()) return;
     setLoading(true);
-    await sendToTelegram(name, email, finalAmount, direction, comment);
-    setLoading(false);
-    setSubmitted(true);
+    try {
+      await submitDonation(name, email, finalAmount, direction, comment);
+      setSubmitted(true);
+    } catch (err) {
+      alert((err as Error).message ?? "Произошла ошибка. Попробуйте ещё раз.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
