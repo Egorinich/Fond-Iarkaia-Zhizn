@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "ccBo66mTFMooNVvfgKQdm"
+uri = "file://index.zip"
+type = "unspecified"
+title = "IT Charity Foundation — index.html"

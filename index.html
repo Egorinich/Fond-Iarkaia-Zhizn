@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Charity Foundation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter,sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+header{
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#111827;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:28px;
+font-weight:800;
+color:#38bdf8;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:25px;
+transition:.3s;
+}
+
+nav a:hover{
+color:#38bdf8;
+}
+
+.hero{
+height:90vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+background:linear-gradient(135deg,#0f172a,#1e293b);
+}
+
+.hero h1{
+font-size:60px;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:22px;
+max-width:800px;
+opacity:.8;
+}
+
+.btn{
+margin-top:30px;
+padding:15px 35px;
+background:#38bdf8;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-size:18px;
+font-weight:700;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+section{
+padding:80px 8%;
+}
+
+.section-title{
+font-size:40px;
+margin-bottom:30px;
+text-align:center;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.card{
+background:#1e293b;
+padding:25px;
+border-radius:16px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card h3{
+margin-bottom:10px;
+color:#38bdf8;
+}
+
+.stats{
+display:flex;
+justify-content:center;
+gap:50px;
+flex-wrap:wrap;
+}
+
+.stat{
+text-align:center;
+}
+
+.stat h2{
+font-size:50px;
+color:#38bdf8;
+}
+
+form{
+max-width:700px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+input,textarea{
+padding:15px;
+border:none;
+border-radius:10px;
+font-size:16px;
+}
+
+textarea{
+height:140px;
+resize:none;
+}
+
+footer{
+background:#111827;
+padding:30px;
+text-align:center;
+margin-top:50px;
+}
+
+#message{
+margin-top:15px;
+text-align:center;
+color:#38bdf8;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">IT Charity</div>
+<nav>
+<a href="#about">О нас</a>
+<a href="#projects">Проекты</a>
+<a href="#stats">Статистика</a>
+<a href="#donate">Пожертвование</a>
+<a href="#contact">Контакты</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Технологии во благо</h1>
+<p>
+Мы объединяем IT-специалистов и волонтеров для помощи детям,
+социальным учреждениям и благотворительным организациям.
+</p>
+<button class="btn" onclick="scrollToDonate()">
+Помочь проекту
+</button>
+</section>
+
+<section id="about">
+<h2 class="section-title">О фонде</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>💻 Разработка</h3>
+<p>
+Создаем сайты, CRM и цифровые сервисы для некоммерческих организаций.
+</p>
+</div>
+
+<div class="card">
+<h3>🎓 Обучение</h3>
+<p>
+Проводим бесплатные курсы программирования для подростков.
+</p>
+</div>
+
+<div class="card">
+<h3>❤️ Поддержка</h3>
+<p>
+Помогаем детским домам и социальным проектам современными IT-решениями.
+</p>
+</div>
+
+</div>
+</section>
+
+<section id="projects">
+<h2 class="section-title">Наши проекты</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Детский портал</h3>
+<p>Онлайн-платформа для детских домов.</p>
+</div>
+
+<div class="card">
+<h3>CRM для волонтеров</h3>
+<p>Система управления мероприятиями.</p>
+</div>
+
+<div class="card">
+<h3>IT-школа</h3>
+<p>Бесплатное обучение веб-разработке.</p>
+</div>
+
+</div>
+</section>
+
+<section id="stats">
+<h2 class="section-title">Статистика</h2>
+
+<div class="stats">
+<div class="stat">
+<h2 id="money">0</h2>
+<p>€ собрано</p>
+</div>
+
+<div class="stat">
+<h2 id="people">0</h2>
+<p>Волонтеров</p>
+</div>
+
+<div class="stat">
+<h2 id="projectsCount">0</h2>
+<p>Проектов</p>
+</div>
+</div>
+</section>
+
+<section id="donate">
+<h2 class="section-title">Поддержать фонд</h2>
+
+<form id="donateForm">
+
+<input
+type="text"
+id="name"
+placeholder="Ваше имя"
+required>
+
+<input
+type="email"
+id="email"
+placeholder="Email"
+required>
+
+<input
+type="number"
+id="amount"
+placeholder="Сумма пожертвования"
+required>
+
+<textarea
+id="comment"
+placeholder="Комментарий">
+</textarea>
+
+<button class="btn">
+Отправить
+</button>
+
+</form>
+
+<div id="message"></div>
+
+</section>
+
+<section id="contact">
+<h2 class="section-title">Контакты</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Email</h3>
+<p>info@yourfoundation.org</p>
+</div>
+
+<div class="card">
+<h3>Telegram</h3>
+<p>@your_foundation</p>
+</div>
+
+<div class="card">
+<h3>Телефон</h3>
+<p>+00 000 000 000</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 IT Charity Foundation
+</footer>
+
+<script>
+
+const CONFIG = {
+
+telegramBotToken: "",
+
+telegramChatId: "",
+
+firebaseApiKey: "",
+
+firebaseProjectId: "",
+
+stripePublicKey: "",
+
+supabaseUrl: "",
+
+supabaseAnonKey: ""
+
+};
+
+function scrollToDonate(){
+document.getElementById("donate")
+.scrollIntoView({
+behavior:"smooth"
+});
+}
+
+function animate(id,target){
+
+let value=0;
+
+let speed=Math.ceil(target/100);
+
+let interval=setInterval(()=>{
+
+value+=speed;
+
+if(value>=target){
+
+value=target;
+
+clearInterval(interval);
+
+}
+
+document.getElementById(id).innerText=value;
+
+},20);
+
+}
+
+animate("money",50000);
+animate("people",320);
+animate("projectsCount",18);
+
+document
+.getElementById("donateForm")
+.addEventListener("submit",async function(e){
+
+e.preventDefault();
+
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+let amount=document.getElementById("amount").value;
+let comment=document.getElementById("comment").value;
+
+document.getElementById("message").innerHTML=
+"Спасибо за поддержку, "+name+"!";
+
+if(CONFIG.telegramBotToken!="" &&
+CONFIG.telegramChatId!=""){
+
+fetch(
+"https://api.telegram.org/bot"+
+CONFIG.telegramBotToken+
+"/sendMessage",
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+chat_id:CONFIG.telegramChatId,
+text:
+"Новое пожертвование!\n\n"+
+"Имя: "+name+
+"\nEmail: "+email+
+"\nСумма: "+amount+
+"\nКомментарий: "+comment
+})
+});
+
+}
+
+this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
