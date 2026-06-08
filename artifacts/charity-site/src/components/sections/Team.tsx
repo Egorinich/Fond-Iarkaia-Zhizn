@@ -56,6 +56,11 @@ const members = [
     role: "Бухгалтер",
     photo: "https://brightlifefund.ru/wp-content/uploads/2021/12/feoktistova.jpeg",
   },
+  {
+    name: "Егор Колосов",
+    role: "Специалист по работе с детьми-сиротами",
+    photo: "/egor-kolosov.jpg",
+  },
 ];
 
 const container = {
