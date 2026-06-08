@@ -52,9 +52,9 @@ const members = [
     photo: "https://brightlifefund.ru/wp-content/uploads/2025/03/nlaguto_2025.jpg",
   },
   {
-    name: "Наталья Феоктистова",
-    role: "Бухгалтер",
-    photo: "https://brightlifefund.ru/wp-content/uploads/2021/12/feoktistova.jpeg",
+    name: "Ольга Рашева",
+    role: "Специалист по работе с детьми-сиротами",
+    photo: "/olga-rasheva.jpg",
   },
   {
     name: "Егор Колосов",
