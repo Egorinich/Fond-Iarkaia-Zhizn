@@ -9,7 +9,9 @@ const VkIcon = () => (
 export function Footer() {
   const handleNavClick = (href: string) => {
     const element = document.querySelector(href);
-    if (element) element.scrollIntoView({ behavior: "smooth" });
+    if (!element) return;
+    const top = element.getBoundingClientRect().top + window.scrollY - 80;
+    window.scrollTo({ top, behavior: "smooth" });
   };
 
   return (
