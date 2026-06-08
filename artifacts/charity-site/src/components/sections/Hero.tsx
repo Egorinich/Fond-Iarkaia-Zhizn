@@ -67,7 +67,7 @@ export function Hero() {
             </div>
             <div className="flex items-center gap-2">
               <Users size={16} className="text-primary shrink-0" />
-              <span>800+ волонтёров</span>
+              <span>500+ волонтёров</span>
             </div>
             <div className="flex items-center gap-2">
               <FileText size={16} className="text-primary shrink-0" />
