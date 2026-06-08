@@ -17,6 +17,7 @@ export function Navbar() {
 
   const navLinks = [
     { name: "О фонде", href: "#about" },
+    { name: "Команда", href: "#team" },
     { name: "Программы", href: "#projects" },
     { name: "Пожилым", href: "#elderly" },
     { name: "Детям", href: "#children" },

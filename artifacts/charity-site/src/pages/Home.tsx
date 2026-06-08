@@ -2,6 +2,7 @@ import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { Stats } from "@/components/sections/Stats";
+import { Team } from "@/components/sections/Team";
 import { Projects } from "@/components/sections/Projects";
 import { Elderly } from "@/components/sections/Elderly";
 import { Children } from "@/components/sections/Children";
@@ -18,6 +19,7 @@ export default function Home() {
         <Hero />
         <About />
         <Stats />
+        <Team />
         <Projects />
         <Elderly />
         <Children />
