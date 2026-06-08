@@ -20,8 +20,8 @@ export function About() {
   return (
     <section id="about" className="py-24 md:py-32 bg-white relative">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="max-w-4xl mx-auto text-center mb-16 md:mb-24">
-          <motion.h2 
+        <div className="max-w-4xl mx-auto text-center mb-12 md:mb-16">
+          <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -30,7 +30,7 @@ export function About() {
           >
             Каждый человек заслуживает <span className="text-secondary italic">теплого отношения</span>
           </motion.h2>
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -41,7 +41,23 @@ export function About() {
           </motion.p>
         </div>
 
-        <motion.div 
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7 }}
+          className="max-w-2xl mx-auto mb-16 md:mb-24"
+        >
+          <div className="rounded-3xl overflow-hidden shadow-xl">
+            <img
+              src="/about.jpg"
+              alt="14 лет фонду Яркая Жизнь — команда фонда"
+              className="w-full h-auto object-cover"
+            />
+          </div>
+        </motion.div>
+
+        <motion.div
           variants={container}
           initial="hidden"
           whileInView="show"
