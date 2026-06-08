@@ -42,7 +42,7 @@ export function Footer() {
             </div>
             <div className="flex items-center gap-3">
               <a
-                href="https://vk.com/yarkayazhizn"
+                href="https://vk.ru/fundbrightlife"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white/60 hover:bg-primary hover:text-white transition-all duration-300"
@@ -51,7 +51,7 @@ export function Footer() {
                 <VkIcon />
               </a>
               <a
-                href="https://t.me/yarkaya_zhizn"
+                href="https://t.me/bfbrightlife"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white/60 hover:bg-primary hover:text-white transition-all duration-300"
