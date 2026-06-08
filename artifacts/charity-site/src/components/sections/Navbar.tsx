@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Heart, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -36,18 +36,20 @@ export function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b border-transparent ${
         isScrolled
-          ? "bg-background/90 backdrop-blur-md border-border/50 shadow-sm py-4"
-          : "bg-transparent py-6"
+          ? "bg-background/90 backdrop-blur-md border-border/50 shadow-sm py-3"
+          : "bg-transparent py-5"
       }`}
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
         <div
-          className="flex items-center gap-2 cursor-pointer"
+          className="flex items-center gap-2.5 cursor-pointer"
           onClick={() => handleNavClick("#hero")}
         >
-          <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
-            <Heart size={24} className="fill-primary" />
-          </div>
+          <img
+            src="/favicon.jpg"
+            alt="Яркая Жизнь"
+            className="w-9 h-9 rounded-full object-cover shadow-sm"
+          />
           <span className="font-serif font-bold text-xl md:text-2xl text-foreground">
             Яркая Жизнь
           </span>
@@ -59,7 +61,7 @@ export function Navbar() {
             <button
               key={link.name}
               onClick={() => handleNavClick(link.href)}
-              className="text-foreground/80 hover:text-primary transition-colors font-medium text-sm"
+              className="text-foreground/75 hover:text-primary transition-colors font-medium text-sm"
             >
               {link.name}
             </button>
