@@ -5,6 +5,13 @@ import { Heart, CheckCircle, CircleCheck } from "lucide-react";
 
 const amounts = [500, 1000, 2500, 5000];
 
+const impactMap: Record<number, string> = {
+  500: "Книги и творческие наборы для одного ребенка",
+  1000: "Праздник с тортом для именинника детского дома",
+  2500: "Неделя занятий с наставником для подростка",
+  5000: "Месяц продуктовой помощи одинокому пожилому человеку",
+};
+
 const directions = [
   { id: "elderly", label: "Помощь пожилым" },
   { id: "children", label: "Детям-сиротам" },
@@ -125,8 +132,20 @@ export function Donate() {
                   placeholder="Своя сумма, ₽"
                   value={custom}
                   onChange={(e) => { setCustom(e.target.value); setSelected(0); }}
-                  className="w-full bg-white/8 border border-white/20 rounded-xl px-4 py-3 text-white placeholder:text-white/40 outline-none focus:border-primary/60 transition mb-6"
+                  className="w-full bg-white/8 border border-white/20 rounded-xl px-4 py-3 text-white placeholder:text-white/40 outline-none focus:border-primary/60 transition"
                 />
+                {!custom && impactMap[selected] && (
+                  <motion.p
+                    key={selected}
+                    initial={{ opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="text-primary/90 text-sm mt-3 mb-6 flex items-start gap-2"
+                  >
+                    <Heart size={14} className="mt-0.5 shrink-0 fill-primary/80 text-primary/80" />
+                    <span>{impactMap[selected]}</span>
+                  </motion.p>
+                )}
+                {custom && <div className="mb-6" />}
 
                 <p className="text-white/70 text-sm font-medium mb-3 uppercase tracking-wider">Направление</p>
                 <div className="grid grid-cols-3 gap-3 mb-6">

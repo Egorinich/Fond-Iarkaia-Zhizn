@@ -6,6 +6,7 @@ import { Team } from "@/components/sections/Team";
 import { Projects } from "@/components/sections/Projects";
 import { Elderly } from "@/components/sections/Elderly";
 import { Children } from "@/components/sections/Children";
+import { Stories } from "@/components/sections/Stories";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Volunteer } from "@/components/sections/Volunteer";
 import { Donate } from "@/components/sections/Donate";
@@ -26,6 +27,7 @@ export default function Home() {
         <Projects />
         <Elderly />
         <Children />
+        <Stories />
         <Testimonials />
         <Volunteer />
         <Donate />
