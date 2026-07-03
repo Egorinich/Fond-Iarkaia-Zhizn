@@ -37,7 +37,7 @@ export function Footer() {
               </a>
               <div className="flex items-center gap-3">
                 <MapPin size={15} className="text-primary shrink-0" />
-                <span>г. Санкт-Петербург</span>
+                <span>г. Санкт-Петербург, Концертный зал «Колизей»</span>
               </div>
             </div>
             <div className="flex items-center gap-3">

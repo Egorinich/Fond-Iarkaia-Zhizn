@@ -26,8 +26,8 @@ const contacts = [
   {
     icon: MapPin,
     title: "Адрес",
-    value: "г. Москва, ул. Солнечная, 14",
-    sub: "офис 3, вход со двора",
+    value: "г. Санкт-Петербург, Концертный зал «Колизей»",
+    sub: "",
     href: "https://maps.google.com",
   },
 ];
