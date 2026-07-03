@@ -20,6 +20,7 @@ export function Navbar() {
     { name: "Команда", href: "#team" },
     { name: "Программы", href: "#projects" },
     { name: "Детям", href: "#children" },
+    { name: "Галерея", href: "#gallery" },
     { name: "Волонтерство", href: "#volunteer" },
     { name: "Контакты", href: "#contact" },
   ];

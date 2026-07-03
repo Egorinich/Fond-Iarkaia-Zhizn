@@ -1,5 +1,40 @@
 uploads = []
-generated = []
+
+[[generated]]
+id = "gz00vTwAu9dI8MzJ_wLTe"
+uri = "file://attached_assets/generated_images/gallery_crafts.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "iGUZFOfy5K18L52osIbDN"
+uri = "file://attached_assets/generated_images/gallery_birthday.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "82d-1bf4IE7NGsWhcfyx2"
+uri = "file://attached_assets/generated_images/gallery_reading.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "KGspGGGQVWceyI-nZ92N6"
+uri = "file://attached_assets/generated_images/gallery_outdoor.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "e7z13H6hBr-wIMigzGt0I"
+uri = "file://attached_assets/generated_images/gallery_newyear.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "UDWi4iEUvpPwHuSqmynd4"
+uri = "file://attached_assets/generated_images/gallery_mentor.png"
+type = "image"
+title = "generated_image"
 
 [[outputs]]
 id = "ccBo66mTFMooNVvfgKQdm"

@@ -6,8 +6,10 @@ import { Team } from "@/components/sections/Team";
 import { Projects } from "@/components/sections/Projects";
 import { Children } from "@/components/sections/Children";
 import { Stories } from "@/components/sections/Stories";
+import { Gallery } from "@/components/sections/Gallery";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Volunteer } from "@/components/sections/Volunteer";
+import { News } from "@/components/sections/News";
 import { Donate } from "@/components/sections/Donate";
 import { FAQ } from "@/components/sections/FAQ";
 import { Contact } from "@/components/sections/Contact";
@@ -26,8 +28,10 @@ export default function Home() {
         <Projects />
         <Children />
         <Stories />
+        <Gallery />
         <Testimonials />
         <Volunteer />
+        <News />
         <Donate />
         <FAQ />
         <Contact />

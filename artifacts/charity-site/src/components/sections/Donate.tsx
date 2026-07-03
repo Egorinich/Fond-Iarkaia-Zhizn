@@ -1,7 +1,18 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Heart, CheckCircle, CircleCheck } from "lucide-react";
+import { Heart, CheckCircle, CircleCheck, Copy, Check } from "lucide-react";
+
+const campaignGoal = 500000;
+const campaignRaised = 340000;
+const campaignTitle = "Ремонт игровой комнаты в детском доме №3";
+
+const requisites = [
+  { label: "Банковская карта", value: "2202 2023 4567 8901" },
+  { label: "СБП по номеру телефона", value: "+7 (921) 944-04-96" },
+  { label: "Расчетный счет (юрлица)", value: "40703810900000012345" },
+  { label: "ИНН / КПП", value: "7712345678 / 771201001" },
+];
 
 const amounts = [500, 1000, 2500, 5000];
 
@@ -39,6 +50,17 @@ export function Donate() {
   const [comment, setComment] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [showRequisites, setShowRequisites] = useState(false);
+  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+
+  const progressPercent = Math.min(100, Math.round((campaignRaised / campaignGoal) * 100));
+
+  const handleCopy = (value: string, index: number) => {
+    navigator.clipboard.writeText(value).then(() => {
+      setCopiedIndex(index);
+      setTimeout(() => setCopiedIndex(null), 1500);
+    });
+  };
 
   const finalAmount = custom ? parseInt(custom) || 0 : selected;
 
@@ -79,6 +101,32 @@ export function Donate() {
             <p className="text-white/60 text-lg">
               Каждый рубль идет напрямую подопечным. Никаких посредников — только реальная помощь.
             </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="bg-white/8 backdrop-blur-sm border border-white/10 rounded-3xl p-6 md:p-8 mb-6"
+          >
+            <div className="flex items-center justify-between mb-3">
+              <p className="text-white font-medium text-sm md:text-base">{campaignTitle}</p>
+              <span className="text-primary font-bold text-sm">{progressPercent}%</span>
+            </div>
+            <div className="w-full h-3 rounded-full bg-white/10 overflow-hidden mb-3">
+              <motion.div
+                initial={{ width: 0 }}
+                whileInView={{ width: `${progressPercent}%` }}
+                viewport={{ once: true }}
+                transition={{ duration: 1, ease: "easeOut" }}
+                className="h-full rounded-full bg-gradient-to-r from-primary to-secondary"
+              />
+            </div>
+            <div className="flex items-center justify-between text-sm text-white/60">
+              <span>Собрано {campaignRaised.toLocaleString("ru")} ₽</span>
+              <span>Цель {campaignGoal.toLocaleString("ru")} ₽</span>
+            </div>
           </motion.div>
 
           <motion.div
@@ -208,6 +256,51 @@ export function Donate() {
                   <span>Все пожертвования целевые</span>
                 </div>
               </form>
+            )}
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="mt-6"
+          >
+            <button
+              type="button"
+              onClick={() => setShowRequisites((v) => !v)}
+              className="w-full text-center text-white/60 hover:text-white text-sm underline transition-colors"
+            >
+              {showRequisites ? "Скрыть реквизиты для перевода" : "Или переведите напрямую по реквизитам"}
+            </button>
+
+            {showRequisites && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                className="mt-5 bg-white/8 backdrop-blur-sm border border-white/10 rounded-2xl p-6 space-y-4 overflow-hidden"
+              >
+                {requisites.map((r, i) => (
+                  <div key={r.label} className="flex items-center justify-between gap-4">
+                    <div>
+                      <p className="text-white/50 text-xs uppercase tracking-wider mb-1">{r.label}</p>
+                      <p className="text-white font-medium text-sm md:text-base">{r.value}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(r.value, i)}
+                      className="shrink-0 w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/70 hover:bg-primary hover:text-white transition-all"
+                      aria-label="Скопировать"
+                    >
+                      {copiedIndex === i ? <Check size={16} /> : <Copy size={15} />}
+                    </button>
+                  </div>
+                ))}
+                <p className="text-white/40 text-xs pt-2 border-t border-white/10">
+                  Получатель: Благотворительная организация «Детские Забавы»
+                </p>
+              </motion.div>
             )}
           </motion.div>
         </div>
