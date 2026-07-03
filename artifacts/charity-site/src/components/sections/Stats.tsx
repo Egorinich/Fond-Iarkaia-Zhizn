@@ -39,8 +39,8 @@ function AnimatedCounter({ target, suffix = "" }: { target: number; suffix?: str
 export function Stats() {
   const stats = [
     { target: 15, suffix: "", label: "лет работы", sub: "с 2012 года" },
-    { target: 150, suffix: "", label: "пожилых людей", sub: "получают помощь" },
     { target: 300, suffix: "", label: "детей-сирот", sub: "в 3 подшефных детских домах" },
+    { target: 140, suffix: "+", label: "мероприятий в год", sub: "праздники и занятия" },
     { target: 500, suffix: "", label: "волонтёров", sub: "в нашей команде" },
   ];
 

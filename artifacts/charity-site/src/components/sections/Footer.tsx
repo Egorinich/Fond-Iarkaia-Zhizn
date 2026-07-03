@@ -24,7 +24,7 @@ export function Footer() {
               <span className="font-serif font-bold text-xl text-white">Детские Забавы</span>
             </div>
             <p className="text-white/55 leading-relaxed max-w-xs mb-6">
-              Благотворительный фонд помощи пожилым людям и детям-сиротам. Работаем с 2012 года. Вместе мы делаем жизнь ярче.
+              Благотворительная организация помощи детям-сиротам. Работаем с 2012 года. Вместе мы делаем детство ярче.
             </p>
             <div className="space-y-3 text-white/55 text-sm mb-6">
               <a href="tel:+79219440496" className="flex items-center gap-3 hover:text-primary transition-colors">
@@ -67,8 +67,8 @@ export function Footer() {
             <ul className="space-y-3 text-white/55 text-sm">
               {[
                 { label: "О фонде", href: "#about" },
-                { label: "Помощь пожилым", href: "#elderly" },
                 { label: "Помощь детям", href: "#children" },
+                { label: "Программы", href: "#projects" },
                 { label: "Волонтерство", href: "#volunteer" },
                 { label: "Пожертвовать", href: "#donate" },
               ].map((link) => (

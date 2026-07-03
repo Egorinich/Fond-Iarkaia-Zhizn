@@ -19,7 +19,6 @@ export function Navbar() {
     { name: "О фонде", href: "#about" },
     { name: "Команда", href: "#team" },
     { name: "Программы", href: "#projects" },
-    { name: "Пожилым", href: "#elderly" },
     { name: "Детям", href: "#children" },
     { name: "Волонтерство", href: "#volunteer" },
     { name: "Контакты", href: "#contact" },
