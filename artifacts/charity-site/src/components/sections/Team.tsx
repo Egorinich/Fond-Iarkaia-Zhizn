@@ -2,9 +2,9 @@ import { motion } from "framer-motion";
 
 const members = [
   {
-    name: "Ольга Рашева",
+    name: "Варвара Сытина",
     role: "Специалист по работе с детьми-сиротами",
-    photo: "/olga-rasheva.jpg",
+    photo: "/varvara-sytina.jpg",
   },
   {
     name: "Егор Колосов",
