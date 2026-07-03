@@ -50,12 +50,12 @@ export function Navbar() {
           onClick={() => handleNavClick("#hero")}
         >
           <img
-            src="/favicon.jpg"
-            alt="Яркая Жизнь"
+            src="/logo.png"
+            alt="Детские Забавы"
             className="w-9 h-9 rounded-full object-cover shadow-sm"
           />
           <span className="font-serif font-bold text-xl md:text-2xl text-foreground">
-            Яркая Жизнь
+            Детские Забавы
           </span>
         </div>
 

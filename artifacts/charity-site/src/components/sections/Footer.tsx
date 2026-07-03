@@ -20,8 +20,8 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-14">
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3 mb-5">
-              <img src="/favicon.jpg" alt="Яркая Жизнь" className="w-9 h-9 rounded-full object-cover" />
-              <span className="font-serif font-bold text-xl text-white">Яркая Жизнь</span>
+              <img src="/logo.png" alt="Детские Забавы" className="w-9 h-9 rounded-full object-cover" />
+              <span className="font-serif font-bold text-xl text-white">Детские Забавы</span>
             </div>
             <p className="text-white/55 leading-relaxed max-w-xs mb-6">
               Благотворительный фонд помощи пожилым людям и детям-сиротам. Работаем с 2012 года. Вместе мы делаем жизнь ярче.
@@ -109,7 +109,7 @@ export function Footer() {
         </div>
 
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-white/35 text-xs">
-          <span>© 2012–2026 Благотворительный фонд «Яркая Жизнь». Все права защищены.</span>
+          <span>© 2012–2026 Благотворительная организация «Детские Забавы». Все права защищены.</span>
           <span>ИНН 7712345678 · ОГРН 1127799012345</span>
         </div>
       </div>

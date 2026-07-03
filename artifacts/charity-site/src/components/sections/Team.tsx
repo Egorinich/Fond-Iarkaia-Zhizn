@@ -2,56 +2,6 @@ import { motion } from "framer-motion";
 
 const members = [
   {
-    name: "Филипп Шатров",
-    role: "Президент фонда",
-    photo: "https://brightlifefund.ru/wp-content/uploads/2023/12/shatrov_2024.jpg",
-  },
-  {
-    name: "Анна Шатрова",
-    role: "Директор фонда",
-    photo: "https://brightlifefund.ru/wp-content/uploads/2023/12/ann_shatrova_2025.jpg",
-  },
-  {
-    name: "Артем Ан",
-    role: "Член попечительского совета",
-    photo: "https://brightlifefund.ru/wp-content/uploads/2021/12/04.png",
-  },
-  {
-    name: "Диана Казанлиева",
-    role: "Член попечительского совета",
-    photo: "https://brightlifefund.ru/wp-content/uploads/2025/12/photo_2025-12-19_17-38-18.jpg",
-  },
-  {
-    name: "Якуб Суворов",
-    role: "Член попечительского совета",
-    photo: "https://brightlifefund.ru/wp-content/uploads/2025/12/suvorov-stoit-znat02.webp",
-  },
-  {
-    name: "Мария Иклюшина",
-    role: "Фандрайзер",
-    photo: "https://brightlifefund.ru/wp-content/uploads/2021/12/iklushina_2024.gif",
-  },
-  {
-    name: "Маргарита Зимарова",
-    role: "Руководитель по работе с пожилыми людьми",
-    photo: "https://brightlifefund.ru/wp-content/uploads/2023/12/zimarova_2024_.gif",
-  },
-  {
-    name: "Юлия Нагурянская",
-    role: "Координатор по работе с волонтёрами и подопечными",
-    photo: "https://brightlifefund.ru/wp-content/uploads/2024/07/124a8263_resized.jpg",
-  },
-  {
-    name: "Ольга Малышко",
-    role: "Режиссёр мероприятий",
-    photo: "https://brightlifefund.ru/wp-content/uploads/2021/12/malyshko-1.jpeg",
-  },
-  {
-    name: "Наталья Лагуто",
-    role: "Специалист по работе с партнёрами",
-    photo: "https://brightlifefund.ru/wp-content/uploads/2025/03/nlaguto_2025.jpg",
-  },
-  {
     name: "Ольга Рашева",
     role: "Специалист по работе с детьми-сиротами",
     photo: "/olga-rasheva.jpg",
@@ -103,7 +53,7 @@ export function Team() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-60px" }}
-          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5 md:gap-6"
+          className="grid grid-cols-2 max-w-xl mx-auto gap-5 md:gap-6"
         >
           {members.map((member) => (
             <motion.div key={member.name} variants={item} className="group">
