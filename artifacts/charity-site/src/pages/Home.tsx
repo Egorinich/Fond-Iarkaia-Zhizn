@@ -6,10 +6,13 @@ import { Team } from "@/components/sections/Team";
 import { Projects } from "@/components/sections/Projects";
 import { Elderly } from "@/components/sections/Elderly";
 import { Children } from "@/components/sections/Children";
+import { Testimonials } from "@/components/sections/Testimonials";
 import { Volunteer } from "@/components/sections/Volunteer";
 import { Donate } from "@/components/sections/Donate";
+import { FAQ } from "@/components/sections/FAQ";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
+import { ScrollToTop } from "@/components/ScrollToTop";
 
 export default function Home() {
   return (
@@ -23,11 +26,14 @@ export default function Home() {
         <Projects />
         <Elderly />
         <Children />
+        <Testimonials />
         <Volunteer />
         <Donate />
+        <FAQ />
         <Contact />
       </main>
       <Footer />
+      <ScrollToTop />
     </div>
   );
 }

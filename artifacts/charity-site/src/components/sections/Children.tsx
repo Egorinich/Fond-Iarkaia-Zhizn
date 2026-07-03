@@ -59,9 +59,9 @@ export function Children() {
 
             <div className="grid grid-cols-2 gap-4 mb-10">
               {[
-                { label: "Детских домов", value: "23" },
+                { label: "Детских домов", value: "3" },
                 { label: "Мероприятий в год", value: "140+" },
-                { label: "Наставников", value: "310" },
+                { label: "Детей под опекой", value: "300" },
                 { label: "Выпускников поддержано", value: "580+" },
               ].map((item, i) => (
                 <motion.div
