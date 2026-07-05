@@ -3,12 +3,12 @@ import { motion } from "framer-motion";
 const members = [
   {
     name: "Варвара Сытина",
-    role: "Специалист по работе с детьми-сиротами",
+    role: "Специалист по проектам для детей сирот",
     photo: "/varvara-sytina.jpg",
   },
   {
     name: "Егор Колосов",
-    role: "Специалист по работе с детьми-сиротами",
+    role: "Специалист по проектам для детей сирот",
     photo: "/egor-kolosov.jpg",
   },
 ];
