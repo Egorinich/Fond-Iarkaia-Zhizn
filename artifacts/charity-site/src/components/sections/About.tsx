@@ -42,22 +42,6 @@ export function About() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7 }}
-          className="max-w-2xl mx-auto mb-16 md:mb-24"
-        >
-          <div className="rounded-3xl overflow-hidden shadow-xl">
-            <img
-              src="/about.jpg"
-              alt="14 лет организации Детские Забавы — команда фонда"
-              className="w-full h-auto object-cover"
-            />
-          </div>
-        </motion.div>
-
-        <motion.div
           variants={container}
           initial="hidden"
           whileInView="show"

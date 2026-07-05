@@ -24,7 +24,7 @@ export function Hero() {
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
             <span className="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary font-medium text-sm mb-6">
-              Благотворительный фонд · с 2012 года
+              Благотворительный фонд · с 2025 года
             </span>
             <h1 className="text-5xl md:text-7xl font-serif font-bold text-foreground leading-[1.1] mb-6">
               Свет там, где <br className="hidden md:block" />

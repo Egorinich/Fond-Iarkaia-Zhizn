@@ -24,7 +24,7 @@ export function Footer() {
               <span className="font-serif font-bold text-xl text-white">Детские Забавы</span>
             </div>
             <p className="text-white/55 leading-relaxed max-w-xs mb-6">
-              Благотворительная организация помощи детям-сиротам. Работаем с 2012 года. Вместе мы делаем детство ярче.
+              Благотворительная организация помощи детям-сиротам. Работаем с 2025 года. Вместе мы делаем детство ярче.
             </p>
             <div className="space-y-3 text-white/55 text-sm mb-6">
               <a href="tel:+79219440496" className="flex items-center gap-3 hover:text-primary transition-colors">
@@ -109,7 +109,7 @@ export function Footer() {
         </div>
 
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-white/35 text-xs">
-          <span>© 2012–2026 Благотворительная организация «Детские Забавы». Все права защищены.</span>
+          <span>© 2025–2026 Благотворительная организация «Детские Забавы». Все права защищены.</span>
           <span>ИНН 7712345678 · ОГРН 1127799012345</span>
         </div>
       </div>
