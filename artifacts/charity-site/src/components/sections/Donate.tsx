@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Heart, CheckCircle, CircleCheck, Copy, Check } from "lucide-react";
+import { Heart, CheckCircle, Copy, Check } from "lucide-react";
 
 const campaignGoal = 500000;
 const campaignRaised = 340000;
@@ -26,27 +26,10 @@ const directions = [
   { id: "any", label: "Куда нужнее" },
 ];
 
-async function submitDonation(name: string, email: string, amount: number, direction: string, comment: string) {
-  const res = await fetch(`${import.meta.env.BASE_URL}api/donate`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name, email, amount, direction, comment }),
-  });
-  if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
-    throw new Error((data as { error?: string }).error ?? "Ошибка сервера");
-  }
-}
-
 export function Donate() {
   const [selected, setSelected] = useState(1000);
   const [custom, setCustom] = useState("");
   const [direction, setDirection] = useState("any");
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [comment, setComment] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [showRequisites, setShowRequisites] = useState(false);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
@@ -61,19 +44,7 @@ export function Donate() {
 
   const finalAmount = custom ? parseInt(custom) || 0 : selected;
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (finalAmount <= 0 || !name.trim() || !email.trim()) return;
-    setLoading(true);
-    try {
-      await submitDonation(name, email, finalAmount, direction, comment);
-      setSubmitted(true);
-    } catch (err) {
-      alert((err as Error).message ?? "Произошла ошибка. Попробуйте ещё раз.");
-    } finally {
-      setLoading(false);
-    }
-  };
+  const directionLabel = directions.find((d) => d.id === direction)?.label ?? "";
 
   return (
     <section id="donate" className="py-24 md:py-32 bg-foreground relative overflow-hidden">
@@ -133,28 +104,52 @@ export function Donate() {
             transition={{ duration: 0.7, delay: 0.1 }}
             className="bg-white/8 backdrop-blur-sm border border-white/10 rounded-3xl p-8 md:p-10"
           >
-            {submitted ? (
+            {showRequisites ? (
               <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
+                initial={{ opacity: 0, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="text-center py-8"
               >
-                <CircleCheck size={56} className="text-primary mx-auto mb-5" />
-                <h3 className="text-2xl font-serif font-bold text-white mb-3">
-                  Спасибо, {name}!
-                </h3>
-                <p className="text-white/60 text-lg mb-8">
-                  Ваша заявка принята. Мы свяжемся с вами по email для завершения пожертвования.
-                </p>
+                <div className="text-center mb-6">
+                  <CheckCircle size={40} className="text-primary mx-auto mb-4" />
+                  <h3 className="text-2xl font-serif font-bold text-white mb-2">
+                    Спасибо за ваше решение помочь!
+                  </h3>
+                  <p className="text-white/60">
+                    Переведите {finalAmount > 0 ? `${finalAmount.toLocaleString("ru")} ₽` : "любую сумму"} по реквизитам ниже — направление: «{directionLabel}»
+                  </p>
+                </div>
+
+                <div className="bg-white/8 border border-white/10 rounded-2xl p-6 space-y-4">
+                  {requisites.map((r, i) => (
+                    <div key={r.label} className="flex items-center justify-between gap-4">
+                      <div>
+                        <p className="text-white/50 text-xs uppercase tracking-wider mb-1">{r.label}</p>
+                        <p className="text-white font-medium text-sm md:text-base">{r.value}</p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleCopy(r.value, i)}
+                        className="shrink-0 w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/70 hover:bg-primary hover:text-white transition-all"
+                        aria-label="Скопировать"
+                      >
+                        {copiedIndex === i ? <Check size={16} /> : <Copy size={15} />}
+                      </button>
+                    </div>
+                  ))}
+                  <p className="text-white/40 text-xs pt-2 border-t border-white/10">
+                    Получатель: Егор Колосов, основатель фонда «Детские Забавы»
+                  </p>
+                </div>
+
                 <button
-                  onClick={() => { setSubmitted(false); setName(""); setEmail(""); setComment(""); setCustom(""); setSelected(1000); }}
-                  className="text-primary/80 hover:text-primary text-sm underline transition-colors"
+                  onClick={() => setShowRequisites(false)}
+                  className="mt-6 w-full text-center text-primary/80 hover:text-primary text-sm underline transition-colors"
                 >
-                  Сделать ещё одно пожертвование
+                  Назад к выбору суммы
                 </button>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit}>
+              <div>
                 <p className="text-white/70 text-sm font-medium mb-3 uppercase tracking-wider">Выберите сумму</p>
                 <div className="grid grid-cols-4 gap-3 mb-4">
                   {amounts.map((a) => (
@@ -193,7 +188,7 @@ export function Donate() {
                 {custom && <div className="mb-6" />}
 
                 <p className="text-white/70 text-sm font-medium mb-3 uppercase tracking-wider">Направление</p>
-                <div className="grid grid-cols-3 gap-3 mb-6">
+                <div className="grid grid-cols-3 gap-3 mb-8">
                   {directions.map((d) => (
                     <button
                       type="button"
@@ -211,93 +206,22 @@ export function Donate() {
                   ))}
                 </div>
 
-                <div className="border-t border-white/10 pt-6 mb-6 space-y-3">
-                  <p className="text-white/70 text-sm font-medium uppercase tracking-wider mb-4">Ваши данные</p>
-                  <input
-                    type="text"
-                    placeholder="Ваше имя"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    required
-                    className="w-full bg-white/8 border border-white/20 rounded-xl px-4 py-3 text-white placeholder:text-white/40 outline-none focus:border-primary/60 transition"
-                  />
-                  <input
-                    type="email"
-                    placeholder="Email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                    className="w-full bg-white/8 border border-white/20 rounded-xl px-4 py-3 text-white placeholder:text-white/40 outline-none focus:border-primary/60 transition"
-                  />
-                  <textarea
-                    placeholder="Комментарий (необязательно)"
-                    value={comment}
-                    onChange={(e) => setComment(e.target.value)}
-                    rows={3}
-                    className="w-full bg-white/8 border border-white/20 rounded-xl px-4 py-3 text-white placeholder:text-white/40 outline-none focus:border-primary/60 transition resize-none"
-                  />
-                </div>
-
                 <Button
-                  type="submit"
+                  type="button"
                   size="lg"
                   className="w-full rounded-xl text-base shadow-xl py-6 font-semibold"
-                  disabled={finalAmount <= 0 || loading}
+                  disabled={finalAmount <= 0}
+                  onClick={() => setShowRequisites(true)}
                 >
-                  {loading ? "Отправляем..." : `Пожертвовать${finalAmount > 0 ? ` ${finalAmount.toLocaleString("ru")} ₽` : ""}`}
+                  {`Пожертвовать${finalAmount > 0 ? ` ${finalAmount.toLocaleString("ru")} ₽` : ""}`}
                 </Button>
 
                 <div className="mt-6 flex flex-wrap justify-center gap-6 text-white/40 text-xs">
-                  <span>Безопасный платеж</span>
+                  <span>Прямой перевод</span>
                   <span>Отчетность публикуется</span>
                   <span>Все пожертвования целевые</span>
                 </div>
-              </form>
-            )}
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="mt-6"
-          >
-            <button
-              type="button"
-              onClick={() => setShowRequisites((v) => !v)}
-              className="w-full text-center text-white/60 hover:text-white text-sm underline transition-colors"
-            >
-              {showRequisites ? "Скрыть реквизиты для перевода" : "Или переведите напрямую по реквизитам"}
-            </button>
-
-            {showRequisites && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                className="mt-5 bg-white/8 backdrop-blur-sm border border-white/10 rounded-2xl p-6 space-y-4 overflow-hidden"
-              >
-                {requisites.map((r, i) => (
-                  <div key={r.label} className="flex items-center justify-between gap-4">
-                    <div>
-                      <p className="text-white/50 text-xs uppercase tracking-wider mb-1">{r.label}</p>
-                      <p className="text-white font-medium text-sm md:text-base">{r.value}</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => handleCopy(r.value, i)}
-                      className="shrink-0 w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/70 hover:bg-primary hover:text-white transition-all"
-                      aria-label="Скопировать"
-                    >
-                      {copiedIndex === i ? <Check size={16} /> : <Copy size={15} />}
-                    </button>
-                  </div>
-                ))}
-                <p className="text-white/40 text-xs pt-2 border-t border-white/10">
-                  Получатель: Егор Колосов, основатель фонда «Детские Забавы»
-                </p>
-              </motion.div>
+              </div>
             )}
           </motion.div>
         </div>
